@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Fly a Swordfish with 825 Naval Air Squadron in four missions over the Atlantic, Brest and the English Channel. Play free on a desktop computer.">
+<meta property="og:title" content="Channel Dash Heroes">
+<meta property="og:description" content="Four missions. Nine Swordfish. Fly with 825 Naval Air Squadron in your desktop browser.">
+<meta property="og:image" content="https://robphillips1989.github.io/channel-dash/cover-26789943e9d5.png">
+<link rel="icon" href="data:,"><title>Channel Dash Heroes · 825 Naval Air Squadron</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f5efdf;background:#070a0d;font:18px Georgia,serif;overflow:hidden;user-select:none}
+canvas,#cover,#ui,#phone{position:absolute;inset:0;width:100%;height:100%}#cover{background:linear-gradient(90deg,#060d12b8,transparent 60%),linear-gradient(0deg,#060b10c7,transparent 30%),url(cover-26789943e9d5.png) center center/cover}
+[hidden]{display:none!important}
+#ui{display:flex;align-items:center;justify-content:center;pointer-events:none}
+button,select,input,#ui section,.shade{pointer-events:auto}button,select{border:0;background:none;color:inherit;cursor:pointer;padding:0;font:inherit}
+button:hover,button:focus-visible{color:#ffdb97;text-shadow:0 0 12px #f0d08766}
+button:focus-visible,select:focus-visible{outline:2px solid #d3b779;outline-offset:5px}
+button{transition:.16s}
+.small,button,select,.tag{font:600 clamp(11px,1vw,16px) Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.tag{color:#e3c18b;font-size:clamp(10px,.95vw,16px);letter-spacing:.26em}
+svg{height:1.48em;width:1.48em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,.row,.brand,.tag{display:flex;align-items:center;gap:1em}
+.brand,.tools{position:absolute;top:6vh;left:6vw}
+.tools{left:auto;right:5vw;gap:1.4vw;display:flex;align-items:center}
+.tools button{background:#10161b55;border:1px solid #fff5dc55;padding:11px;border-radius:50%}
+.tools button:hover{background:#10161b99;border-color:#efc583}
+.brand svg{width:7em;height:3.5em}.brand span{border-left:1px solid #efca8c70;padding-left:1.45em;line-height:1.8}
+.title{position:absolute;left:6vw;top:49%;transform:translateY(-46%);width:51vw}
+h1,h2,h3,p{font-weight:400;margin:0}
+h1{font:normal min(7.08vw,13vh)/.97 'Times New Roman',serif;letter-spacing:-.038em;text-shadow:0 3px 28px #090c0fb3;margin:0 0 3.5vh -.04em}
+h1 span{display:flex;align-items:center;gap:.22em;font-size:.76em;letter-spacing:.11em;line-height:1.15}
+h1 span:after{content:'';width:2.9em;height:1px;background:linear-gradient(90deg,#d5b16e,transparent)}
+.title h1{font-size:min(8.7vw,15vh);letter-spacing:.065em;line-height:1}
+.title h1 span{font-size:.405em;letter-spacing:.165em;color:#e6c793;gap:.55em;margin-bottom:.16em}
+.title h1 span:after{width:2em}
+.title .row{gap:1.85vw}.title .row button{letter-spacing:.115em}
+.deck{font-size:clamp(15px,1.43vw,28px);line-height:1.6;color:#ddd7c9;margin-bottom:5vh}
+.primary{padding:1.36em 2.1em;justify-content:center;gap:2em;background:#dfbf88;color:#121b20;border:1px solid #f7d9a3;box-shadow:0 4px 20px #050a0d30;letter-spacing:.17em}
+.primary:hover,.primary:focus-visible{background:#f8da9f;color:#0c1317;text-shadow:none}
+.primary svg{width:1.65em}
+.row{gap:2.3vw;flex-wrap:wrap}
+footer{position:absolute;bottom:5.5vh;left:6vw;right:5vw;display:flex;align-items:center;gap:2.6vw;color:#e0dccc}
+footer i{height:1px;flex:1;background:#d2ba9066}footer em{font:italic clamp(13px,1.18vw,22px) Georgia;color:#d5d0c3}
+.shade{position:absolute;inset:0;display:grid;place-items:center;background:#03080d99;backdrop-filter:blur(6px)}
+.panel{width:min(720px,88vw);max-height:90vh;overflow:auto;padding:clamp(26px,4vw,64px);background:linear-gradient(140deg,#1c292cfa,#0c1215fa);border:1px solid #aa976b85;box-shadow:0 24px 90px #0009}
+.panel .tag{justify-content:space-between}
+h2{font-size:clamp(34px,3.5vw,62px);margin:.38em 0 .55em}
+.panel p{font-size:clamp(16px,1.3vw,23px);line-height:1.5;margin:1em 0;color:#e2ded2}
+.panel .row{margin-top:1.8em}
+.entry{display:flex;align-items:center;justify-content:space-between;min-height:2.3em;border-bottom:1px solid #c6b99338;gap:1em;font-size:clamp(15px,1.25vw,21px)}
+.entry button,select{font-size:.7em;color:#e7c790;letter-spacing:.12em;padding:6px}select{background:#162023}
+details{margin-top:1em}summary{cursor:pointer;color:#e7c790}summary:hover{color:white}
+.skip{display:flex;align-items:center;gap:1vw;position:absolute;right:3.8vw;top:0;height:5.8vh;pointer-events:auto;z-index:2;color:#f7edda;white-space:nowrap}
+.skip button{padding:.55em .25em;font-size:clamp(10px,.96vw,16px);letter-spacing:.11em}
+#sceneNumber{color:#e7be76;font:clamp(10px,.97vw,16px) monospace}
+.skip button:last-child{border-left:1px solid #f3d29955;padding-left:1.6vw;margin-left:.4vw;color:#efd29f}
+#phone{display:none}
+@media(max-width:700px) and (pointer:coarse){#phone{display:grid;place-content:center;text-align:center;background:#131d21;padding:10vw;line-height:1.7}}
+@media(max-aspect-ratio:4/3){#cover{background-position:58% center}.title{width:70vw}h1{font-size:8vw}.deck{max-width:42vw}footer em{display:none}.tools{gap:12px}}
+.panel:has(.sorties){padding:clamp(24px,4vh,48px)}
+.panel:has(.sorties) .row{margin-top:2.4vh}
+.panel:has(.sorties) .mission{padding:clamp(8px,1.5vh,20px) 1%}
+.sorties{margin-top:2vh;border-bottom:1px solid #e3c18b50}
+.mission{width:100%;border-top:1px solid #e3c18b50;padding:clamp(10px,2.25vh,28px) 1%;text-align:left;gap:1.45em}
+.mission b{color:#e1be84;font:26px Georgia;width:1.6em;text-align:center}
+.mission span{flex:1}.mission small{display:block;text-transform:none;letter-spacing:0;font:clamp(15px,1.22vw,19px) Georgia;color:#c6cdca;margin-top:.38em}
+.mission strong{font-size:1.1em}.mission svg{color:#e1be84;margin-right:.7em}
+.mission:hover,.mission:focus-visible{background:#f2dfb00b}
+</style></head><body>
+<canvas id="world"></canvas><canvas id="glass"></canvas><div id="cover"></div><div id="ui"></div>
+<div id="phone">CHANNEL DASH HEROES<br>Open this link on a computer with a keyboard or gamepad to fly.</div>
+<section class="title" id="loading" aria-live="polite">
+ <h1><span>CHANNEL DASH</span>HEROES</h1>
+ <div style="max-width:24em;width:82%">
+  <div class="tag" id="statusLine">Preparing for flight</div>
+  <div style="margin-top:18px;height:3px;background:#fff3"><div id="loaded" style="height:100%;width:0;background:#efce96"></div></div>
+  <button hidden id="retry" onclick="location.reload()" style="margin-top:22px">Try again</button>
+ </div>
+</section>
+<style>#phone{z-index:5;background:#06111be0}#loading{pointer-events:auto}</style>
+<script>
+(async function start(config){
+ const panel=document.getElementById('loading'),line=document.getElementById('statusLine')
+ const progress=document.getElementById('loaded')
+ if(matchMedia('(max-width:700px) and (pointer:coarse)').matches){
+   panel.hidden=true
+   matchMedia('(max-width:700px) and (pointer:coarse)').addEventListener('change',()=>location.reload(),{once:true})
+   return
+ }
+ function fail(message){
+   line.textContent=message
+   document.getElementById('retry').hidden=false
+ }
+ try{
+   if(!window.DecompressionStream)return fail('Open in an up-to-date desktop browser.')
+   const response=await fetch(config.data)
+   if(!response.ok)throw Error('Download failed')
+   let done=0
+   const meter=new TransformStream({transform(chunk,controller){
+     done+=chunk.length
+     const pct=Math.min(100,Math.floor(done*100/config.bytes))
+     line.textContent='Loading flight data   ·   '+pct+'%'
+     progress.style.width=pct+'%'
+     controller.enqueue(chunk)
+   }})
+   const body=response.body.pipeThrough(meter).pipeThrough(new DecompressionStream('gzip'))
+   window.squadronData=await new Response(body).json()
+   line.textContent='Starting engines'
+   const script=document.createElement('script')
+   script.src=config.engine
+   script.onload=()=>{
+     if(document.getElementById('mainAction'))panel.remove()
+     else fail('Enable WebGL in your browser to fly.')
+   }
+   script.onerror=()=>fail('The game could not start. Check your connection.')
+   document.body.appendChild(script)
+ }catch{fail('Flight data could not load. Check your connection.')}
+})({"data":"squadron-62ae0daca657.bin","engine":"game-26f416722f2b.js","bytes":12039290})
+</script></body></html>
