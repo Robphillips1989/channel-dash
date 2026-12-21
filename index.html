@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Fly a Swordfish with 825 Naval Air Squadron in four missions over the Atlantic, Brest and the English Channel. Play free on a desktop computer.">
+<meta name="description" content="Fly a Swordfish in four missions and join the optional Avenger raid over Sumatra. Play free on a desktop computer.">
 <meta property="og:title" content="Channel Dash Heroes">
-<meta property="og:description" content="Four missions. Nine Swordfish. Fly with 825 Naval Air Squadron in your desktop browser.">
+<meta property="og:description" content="Fly with 825 Naval Air Squadron or join Joe Phillips over Sumatra.">
 <meta property="og:image" content="https://robphillips1989.github.io/channel-dash/cover-26789943e9d5.png">
 <link rel="icon" href="data:,"><title>Channel Dash Heroes · 825 Naval Air Squadron</title>
 <style>
@@ -62,6 +62,13 @@ details{margin-top:1em}summary{cursor:pointer;color:#e7c790}summary:hover{color:
 .mission b{color:#e1be84;font:26px Georgia;width:1.6em;text-align:center}
 .mission span{flex:1}.mission small{display:block;text-transform:none;letter-spacing:0;font:clamp(15px,1.22vw,19px) Georgia;color:#c6cdca;margin-top:.38em}
 .mission strong{font-size:1.1em}.mission svg{color:#e1be84;margin-right:.7em}
+.mission.pacific{margin-top:1.2vh;background:#315c5855;border:1px solid #96cbc56b;padding-left:3%!important}
+.mission.pacific small{margin:0 0 .45em;color:#99e1cb;text-transform:uppercase;font:700 11px Arial,sans-serif;letter-spacing:.22em}
+.mission.pacific strong{text-transform:none;font:normal clamp(17px,1.55vw,23px) Georgia;letter-spacing:0}
+.mission.pacific:hover,.mission.pacific:focus-visible{background:#407b7466}
+.panel:has(.pacific),.panel:has(.mer-order){padding:clamp(18px,3vh,34px)}
+.panel:has(.pacific) .mission{padding-block:clamp(6px,1.05vh,14px)}
+.panel:has(.mer-order) p{font-size:clamp(15px,1.19vw,20px);margin:.68em 0}
 .mission:hover,.mission:focus-visible{background:#f2dfb00b}
 </style></head><body>
 <canvas id="world"></canvas><canvas id="glass"></canvas><div id="cover"></div><div id="ui"></div>
@@ -112,5 +119,5 @@ details{margin-top:1em}summary{cursor:pointer;color:#e7c790}summary:hover{color:
    script.onerror=()=>fail('The game could not start. Check your connection.')
    document.body.appendChild(script)
  }catch{fail('Flight data could not load. Check your connection.')}
-})({"data":"squadron-62ae0daca657.bin","engine":"game-0dc69b1110a4.js","bytes":12039290})
+})({"data":"squadron-62ae0daca657.bin","engine":"game-a618b76bcbad.js","bytes":12039290})
 </script></body></html>
